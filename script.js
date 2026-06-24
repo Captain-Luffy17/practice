@@ -34,7 +34,8 @@ const handleRegister = async () => {
             resultMsg.innerText = `注册成功，您的用户ID是:${result.id}`;
             resultMsg.style.color = "green";
         } else {
-            resultMsg.innerText = `注册失败: ${result.msg || '未知错误'}`;
+            // 后端升级后，抛出的错误详情通常在 result.detail 中
+            resultMsg.innerText = `注册失败: ${result.detail || result.msg || '未知错误'}`;
             resultMsg.style.color = "red";
         }
 
@@ -57,8 +58,7 @@ const handleLogin = async () => {
 
     const payload = {
         username,
-        password,
-        age: 0 // 后端 UserUpdate 模型需要 age，登录时传个默认值
+        password
     };
 
     try {
@@ -67,17 +67,18 @@ const handleLogin = async () => {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            credentials: "include" // 重要：允许后端通过 Set-Cookie 把凭证种在浏览器里
         });
 
         const result = await response.json();
 
-        if (response.ok && result.msg === "登录成功，欢迎回来") {
+        if (response.ok) {
             resultMsg.innerText = `登录成功！欢迎 ${result.user_info}`;
             resultMsg.style.color = "green";
-            localStorage.setItem("access_token", result.access_token); // 存储JWT令牌
+            // 不再手动存储 LocalStorage，浏览器会自动保存 HTTPOnly Cookie
         } else {
-            resultMsg.innerText = `登录失败: ${result.msg}`;
+            resultMsg.innerText = `登录失败: ${result.detail || result.msg}`;
             resultMsg.style.color = "red";
         }
 
