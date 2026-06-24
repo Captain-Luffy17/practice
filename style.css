@@ -1,0 +1,81 @@
+/* 1. 全局设置：让背景颜色舒服一点 */
+body {
+    background-color: #f4f7f6;
+    /* 浅灰色背景 */
+    display: flex;
+    /* 布局：使用弹性盒子 */
+    justify-content: center;
+    /* 水平居中 */
+    align-items: center;
+    /* 垂直居中 */
+    height: 100vh;
+    /* 让 body 高度撑满整个屏幕 */
+    overflow: auto;
+    margin: 0;
+}
+
+/* 2. 装饰那个 id 为 register-section 的大盒子 */
+#register-section {
+    background-color: white;
+    /* 白色背景 */
+    padding: 30px;
+    /* 内边距，不让文字贴边 */
+    border-radius: 10px;
+    /* 圆角 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* 阴影，增加高级感 */
+    width: 350px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. 让标题更好看 */
+h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* 4. 让每一个输入行都有间距 */
+div {
+    margin-bottom: 15px;
+}
+
+/* 5. 美化输入框 */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="email"] {
+    width: 100%;
+    /* 宽度占满盒子 */
+    padding: 8px;
+    box-sizing: border-box;
+    /* 关键：防止内边距把盒子撑爆 */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.gender-row input {
+    margin-left: 10px;
+    /* 让圆圈左边留点空 */
+}
+
+/* 6. 美化按钮 */
+button {
+    width: 100%;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    /* 鼠标移上去变成小手 */
+}
+
+button:hover {
+    background-color: #45a049;
+    /* 鼠标悬停时变深色 */
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>我的第一个网页</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="register-section">
+        <h1>用户注册</h1>
+        <p>请填写以下信息完成加入：</p>
+
+        <!-- 这是一个表单盒子 -->
+        <form>
+            <!-- label 是给输入框起的标题 -->
+            <div>
+                <label>用户名：</label>
+                <input type="text" id="username" placeholder="请输入用户名">
+            </div>
+
+            <div>
+                <label>密 码：</label>
+                <input type="password" id="password" placeholder="请输入密码">
+            </div>
+
+            <div>
+                <label>年 龄：</label>
+                <input type="number" id="age" placeholder="请输入年龄">
+            </div>
+
+            <div class="gender-row">
+                <label>性 别： </label>
+                <input type="radio" name="sex" id="man"><label for="man">男</label>
+                <input type="radio" name="sex" id="woman"><label for="woman">女</label>
+            </div>
+
+            <div>
+                <label>邮 箱：</label>
+                <input type="email" id="email" placeholder="example@test.com">
+            </div>
+
+            <div>
+                <input type="checkbox" id="terms">
+                <label for="terms">我同意服务条款</label>   
+            </div>
+
+            <div style="margin-top: 20px;" class="register">
+                <button type="button" id="regBtn">点击注册</button>
+            </div>
+        </form>
+
+        <p style="text-align: center; margin-top: 15px;">
+            已有账号？<a href="login.html">立即登录</a>
+        </p>
+
+        <p id="result-msg"></p>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>用户登录</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="register-section">
+        <h1>用户登录</h1>
+        <p>请输入您的账户信息：</p>
+
+        <!-- 这是一个表单盒子 -->
+        <form>
+            <div>
+                <label>用户名：</label>
+                <input type="text" id="username" placeholder="请输入用户名">
+            </div>
+
+            <div>
+                <label>密 码：</label>
+                <input type="password" id="password" placeholder="请输入密码">
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button type="button" id="loginBtn">点击登录</button>
+            </div>
+        </form>
+
+        <p style="text-align: center; margin-top: 15px;">
+            还没有账号？<a href="test.html">立即注册</a>
+        </p>
+
+        <p id="result-msg"></p>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
