@@ -10,3 +10,8 @@ env/
 
 # Environment variables
 .env
+
+# OS / IDE
+.DS_Store
+.vscode/
+
